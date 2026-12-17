@@ -15,7 +15,7 @@
   const ART = {
     cx42: '<svg viewBox="0 0 60 80"><rect x="14" y="4" width="32" height="72" rx="3"/><rect x="20" y="14" width="20" height="52" rx="2"/><circle cx="30" cy="9" r="1.6"/><circle cx="30" cy="71" r="1.6"/></svg>',
     cx44: '<svg viewBox="0 0 80 80"><rect x="4" y="4" width="72" height="72" rx="3"/><rect x="14" y="14" width="22" height="52" rx="2"/><rect x="44" y="14" width="22" height="52" rx="2"/><circle cx="9" cy="9" r="1.6"/><circle cx="71" cy="71" r="1.6"/></svg>',
-    mono: '<svg viewBox="0 0 80 80"><rect x="4" y="4" width="72" height="72" rx="3"/><rect x="16" y="16" width="48" height="48" rx="4"/><path d="M28 32h24M28 40h24M28 48h24"/></svg>'
+    mono: '<svg viewBox="0 0 60 80"><rect x="14" y="4" width="32" height="72" rx="3"/><rect x="20" y="14" width="20" height="52" rx="2"/><circle cx="30" cy="28" r="6"/><circle cx="30" cy="52" r="6"/></svg>'
   };
 
   const store = {
@@ -107,28 +107,31 @@
     const s = mode.steps[idx], n = mode.steps.length, num = idx + 1;
     const step = $('#step');
     step.className = 'step' + (s.alerta ? ' alert' : '') + (s.pendente ? ' pend' : '');
-    const marks = (s.marcas || []).map((m) => `<span class="mark" style="left:${m.x}%;top:${m.y}%"><i></i><b>${esc(m.rotulo)}</b></span>`).join('');
+    const lab = esc(s.rotulo || num);
+    const imgs = s.imgs || (s.img ? [{ src: s.img, alt: s.alt }] : []);
+    const fig = (im, i) => `
+        <figure class="pic" data-zoom="${esc(im.src)}" data-alt="${esc(im.alt || '')}">
+          ${imgs.length > 1 ? `<span class="seq">${i + 1}</span>` : ''}
+          <img src="${esc(im.src)}" alt="${esc(im.alt || '')}" loading="${i ? 'lazy' : 'eager'}">
+        </figure>`;
     step.innerHTML = `
       <div class="s-head">
-        <span class="s-n">${num}</span>
-        <h2>${esc(s.titulo)}</h2>
+        <span class="s-n">${lab}</span>
+        <div><h2>${esc(s.titulo)}</h2>${s.tag ? `<span class="tag">${esc(s.tag)}</span>` : ''}</div>
       </div>
-      ${s.img ? `
+      ${imgs.length ? `
       <div class="stage">
         <div class="tools">
-          <button class="ic-btn" type="button" aria-label="Ampliar imagem" data-zoom="${esc(s.img)}" data-alt="${esc(s.alt || '')}">${ICO.zoom}</button>
           <button class="ic-btn" type="button" aria-label="Tela cheia" data-fs>${ICO.full}</button>
         </div>
-        <div class="pic" data-zoom="${esc(s.img)}" data-alt="${esc(s.alt || '')}">
-          <img src="${esc(s.img)}" alt="${esc(s.alt || '')}">
-          ${marks}
-        </div>
+        <div class="seqs n${imgs.length}">${imgs.map(fig).join('')}</div>
+        <p class="hint">${ICO.zoom} Toque na imagem para ampliar</p>
       </div>` : ''}
-      ${s.alerta && !s.img ? `<div class="warn-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M26 4 10 27h12l-2 17 18-25H25z"/><path d="M6 6l36 36"/></svg><span>Energia desligada</span></div>` : ''}
-      ${s.pendente ? `<div class="pending"><span class="pill">Em preparação</span><p>${esc(s.texto)}</p></div>` : ''}
+      ${s.alerta && !imgs.length ? `<div class="warn-art" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M26 4 10 27h12l-2 17 18-25H25z"/><path d="M6 6l36 36"/></svg><span>Energia desligada</span></div>` : ''}
       <div class="s-body">
-        ${s.pendente ? '' : `<p class="s-text">${esc(s.texto)}</p>`}
-        ${s.itens && !(s.itens.length === 1 && s.itens[0] === s.texto) ? `<ul class="s-list">${s.itens.filter((t) => t !== s.texto).map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+        <p class="s-text">${esc(s.texto)}</p>
+        ${s.itens ? `<ol class="s-list ${s.alerta ? 'ul' : ''}">${s.itens.filter((t) => t !== s.texto).map((t) => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+        ${s.extra ? `<figure class="extra" data-zoom="${esc(s.extra.src)}" data-alt="${esc(s.extra.alt)}"><img src="${esc(s.extra.src)}" alt="${esc(s.extra.alt)}" loading="lazy"><figcaption>${esc(s.extra.legenda)}</figcaption></figure>` : ''}
         ${s.fonte ? `<p class="src">Fonte: ${esc(s.fonte)}</p>` : ''}
       </div>`;
     const fs = step.querySelector('[data-fs]');
@@ -137,11 +140,11 @@
     $('#progBar').style.width = (num / n * 100) + '%';
     $('#prog').setAttribute('aria-valuenow', num);
     $('#prog').setAttribute('aria-valuemax', n);
-    $('#count').textContent = `${num} / ${n}`;
+    $('#count').textContent = `${num} de ${n}`;
     $('#prev').disabled = idx === 0;
     const last = idx === n - 1;
     $('#next').innerHTML = last ? `Concluir ${ICO.arrow}` : `Próxima etapa ${ICO.arrow}`;
-    $('#dots').innerHTML = mode.steps.map((st, i) => `<li><button type="button" data-i="${i}" class="${i < idx ? 'done' : ''} ${st.pendente ? 'pend' : ''}" ${i === idx ? 'aria-current="step"' : ''} aria-label="Etapa ${i + 1}: ${esc(st.titulo)}">${i + 1}</button></li>`).join('');
+    $('#dots').innerHTML = mode.steps.map((st, i) => `<li><button type="button" data-i="${i}" class="${i < idx ? 'done' : ''} " ${i === idx ? 'aria-current="step"' : ''} aria-label="Etapa ${esc(st.rotulo || i + 1)}: ${esc(st.titulo)}">${esc(st.rotulo || i + 1)}</button></li>`).join('');
     store.set('passo-' + mode.id, idx);
   }
 

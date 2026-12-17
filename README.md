@@ -24,7 +24,13 @@ fonts/ (opcional)          Gotham-Black.woff2 e Gotham-Book.woff2
 
 O link `#4x2-3` permite mandar uma etapa específica por WhatsApp.
 
-## Como incluir as etapas dos arquivos CorelDRAW
+## Origem das etapas
+
+As etapas vêm dos 3 arquivos CorelDRAW oficiais (4x2 interruptor + tomada,
+4x4 saída de fio e 4x2 monobloco). Cada página foi exportada do CorelDRAW em
+PNG 300 dpi e recortada quadro a quadro em `assets/img/etapas/`.
+
+## Como editar as etapas
 
 Edite apenas `js/data.js`. Em cada modalidade, troque as etapas `pendente`
 pelas etapas reais, na mesma ordem do arquivo oficial. Cada etapa aceita

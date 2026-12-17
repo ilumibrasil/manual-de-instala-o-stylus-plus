@@ -6,16 +6,15 @@
 
    Regras de fidelidade:
    - Cada etapa traz `fonte`: de onde a informação foi tirada.
-   - Etapas com `pendente: true` aparecem como "Em preparação" e NÃO trazem
-     instrução de montagem. Substitua-as pelas etapas dos arquivos CorelDRAW
-     oficiais (4x2, 4x4 e monobloco na 4x4), na mesma ordem dos arquivos.
+   - A ordem das etapas segue os arquivos CorelDRAW oficiais. Não reordene.
 
    Formato de uma etapa:
    {
      titulo:  'Encaixe o módulo',              // curto e objetivo
      texto:   'Uma ou duas frases simples.',
-     img:     'assets/img/arquivo.svg',        // ilustração técnica
-     alt:     'Descrição da imagem',
+     rotulo:  '1.1',                           // número como no arquivo
+     imgs:    [{ src: 'assets/img/etapas/x.webp', alt: '...' }], // quadros em sequência
+     extra:   { src, alt, legenda },            // imagem complementar (opcional)
      marcas:  [{ x: 62, y: 40, rotulo: 'Parafuso' }], // destaques em % da imagem
      itens:   ['Lista curta (opcional)'],
      alerta:  true,                            // estilo de segurança (opcional)
@@ -30,6 +29,7 @@ const IMG = {
 
 /* Textos documentados na embalagem STYLUS+ (CDR "ilumi_embalagem stylus ... AGO2026") */
 const SEGURANCA = {
+  rotulo: '!',
   titulo: 'Antes de começar',
   texto: 'Desligue a energia elétrica antes da instalação.',
   itens: [
@@ -41,60 +41,84 @@ const SEGURANCA = {
   fonte: 'Embalagem STYLUS+ (textos Importante, Instalação e Riscos)'
 };
 
-/* Componentes como nomeados no visualizador 3D oficial (3d.ilumi.com.br) */
-const PECAS = {
-  titulo: 'Conheça as peças',
-  texto: 'Identifique cada componente antes de montar.',
-  img: IMG.explodida,
-  alt: 'Vista explodida da STYLUS+: placa à esquerda, módulo com tomada ao centro e anéis niveladores à direita',
-  marcas: [
-    { x: 22, y: 76, rotulo: 'Placa STYLUS+' },
-    { x: 62, y: 60, rotulo: 'Corpo / módulo' },
-    { x: 75, y: 79, rotulo: 'Anel nivelador' }
-  ],
-  itens: ['Placa STYLUS+', 'Parafusos de fixação', 'Corpo (tecla + tomada)', 'Anel nivelador'],
-  fonte: 'Ilustração da embalagem + nomes das peças no visualizador 3D oficial'
+/* Etapas extraídas dos arquivos CorelDRAW oficiais de instalação
+   (pasta ilumi_manuais_stylus_ARQUIVOS_EM_COREL_17_12_2026).
+   Imagens: página exportada do CorelDRAW a 300 dpi e recortada por quadro.
+   Os textos são os do arquivo; o da etapa 1.1 foi dividido em itens, sem mudar a ordem. */
+const etapas = (id, arquivo) => {
+  const im = (n) => `assets/img/etapas/${id}-${n}.webp`;
+  return [
+    {
+      rotulo: '1',
+      titulo: 'Instalação do módulo',
+      texto: 'Posicione a base na caixa de derivação e fixe-o com os parafusos.',
+      imgs: [
+        { src: im('e1-a'), alt: 'Base sendo posicionada na caixa de derivação, com os parafusos' },
+        { src: im('e1-b'), alt: 'Base fixada na caixa de derivação' }
+      ],
+      fonte: arquivo
+    },
+    {
+      rotulo: '1.1',
+      titulo: 'Instalação com anel nivelador',
+      tag: 'Se necessário',
+      texto: 'Quando a caixa de derivação estiver instalada em uma profundidade maior que a adequada:',
+      itens: [
+        'Selecione o anel nivelador de acordo com a profundidade da caixa.',
+        'Separe o anel selecionado do conjunto.',
+        'Apoie-o sobre a caixa de derivação.',
+        'Posicione a base sobre o anel.',
+        'Fixe o conjunto com os parafusos.'
+      ],
+      imgs: [
+        { src: im('e11-a'), alt: 'Anéis niveladores (em verde) entre a caixa de derivação e a base' },
+        { src: im('e11-b'), alt: 'Vista lateral: anéis niveladores apoiados sobre a caixa' },
+        { src: im('e11-c'), alt: 'Conjunto fixado sobre os anéis niveladores' }
+      ],
+      extra: { src: im('aneis-alturas'), alt: 'Alturas dos anéis niveladores: 2, 3, 4, 6 e 8', legenda: 'Alturas dos anéis: 2 · 3 · 4 · 6 · 8' },
+      fonte: arquivo
+    },
+    {
+      rotulo: '2',
+      titulo: 'Fixação da placa',
+      texto: 'Encaixe a placa na base, conforme indicado na ilustração.',
+      imgs: [{ src: im('e2-a'), alt: 'Placa sendo encaixada na base nos pontos indicados' }],
+      fonte: arquivo
+    },
+    {
+      rotulo: '↺',
+      titulo: 'Retirada da placa',
+      texto: 'Para retirar a placa, utilizar uma ferramenta nos entalhes indicados.',
+      imgs: [{ src: im('e2-b'), alt: 'Chaves de fenda nos entalhes laterais da placa' }],
+      fonte: arquivo
+    }
+  ];
 };
-
-const pendente = (arquivo) => ([
-  {
-    pendente: true,
-    titulo: 'Montagem passo a passo',
-    texto: 'As etapas desta modalidade serão inseridas a partir do arquivo técnico oficial.',
-    fonte: arquivo
-  },
-  {
-    pendente: true,
-    titulo: 'Conferência e resultado final',
-    texto: 'A conferência da montagem e o resultado final virão do mesmo arquivo técnico.',
-    fonte: arquivo
-  }
-]);
 
 const MODOS = [
   {
     id: '4x2',
     num: '01',
     titulo: 'Instalação 4x2',
-    resumo: 'Instalação da linha STYLUS+ em caixa 4x2.',
+    resumo: 'Interruptor + tomada em caixa 4x2.',
     icone: 'cx42',
-    steps: [SEGURANCA, PECAS, ...pendente('Arquivo CorelDRAW: Instalação STYLUS+ em caixa 4x2')]
+    steps: [SEGURANCA, ...etapas('4x2', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x2 interr + tom')]
   },
   {
     id: '4x4',
     num: '02',
     titulo: 'Instalação 4x4',
-    resumo: 'Instalação da linha STYLUS+ em caixa 4x4.',
+    resumo: 'Saída de fio em caixa 4x4.',
     icone: 'cx44',
-    steps: [SEGURANCA, PECAS, ...pendente('Arquivo CorelDRAW: Instalação STYLUS+ em caixa 4x4')]
+    steps: [SEGURANCA, ...etapas('4x4', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x4 saída de fio')]
   },
   {
     id: 'monobloco',
     num: '03',
-    titulo: 'Conjunto monobloco na 4x4',
-    resumo: 'Instalação do conjunto monobloco STYLUS+ em caixa 4x4.',
+    titulo: 'Conjunto monobloco',
+    resumo: 'Conjunto monobloco em caixa 4x2.',
     icone: 'mono',
-    steps: [SEGURANCA, PECAS, ...pendente('Arquivo CorelDRAW: Conjunto monobloco STYLUS+ em caixa 4x4')]
+    steps: [SEGURANCA, ...etapas('monobloco', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x2 monobloco')]
   }
 ];
 
