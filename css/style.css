@@ -6,7 +6,7 @@
 @font-face{font-family:"Gotham Book";src:local("Gotham Book"),local("Gotham-Book"),url(../fonts/Gotham-Book.woff2) format("woff2");font-weight:400;font-display:swap}
 
 :root{
-  color-scheme:light dark;
+  color-scheme:light;   /* fundo claro sempre; escuro só se o visualizador pedir (data-theme=dark) */
   --verde:#009537;           /* logotipo ILUMI */
   --verdao:#25AE13;          /* destaque do site */
   --deep:#073112;            /* verde profundo do site */
