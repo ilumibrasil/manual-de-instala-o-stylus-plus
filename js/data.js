@@ -18,9 +18,12 @@
      marcas:  [{ x: 62, y: 40, rotulo: 'Parafuso' }], // destaques em % da imagem
      itens:   ['Lista curta (opcional)'],
      alerta:  true,                            // estilo de segurança (opcional)
-     fonte:   'Arquivo 4x2 — página 2'
+     fonte:   'Arquivo 4x2'          // só para controle interno (não aparece)
    }
    ========================================================================= */
+
+/* Largura × altura das imagens das etapas (evita a página “pular” enquanto carregam) */
+const DIM = {"4x2-aneis-alturas":[608,225],"4x2-e1-a":[686,664],"4x2-e1-b":[639,615],"4x2-e11-a":[701,664],"4x2-e11-b":[465,615],"4x2-e11-c":[639,615],"4x2-e2-a":[674,677],"4x2-e2-b":[958,662],"4x4-aneis-alturas":[608,225],"4x4-e1-a":[678,683],"4x4-e1-b":[639,615],"4x4-e11-a":[813,683],"4x4-e11-b":[466,615],"4x4-e11-c":[639,615],"4x4-e2-a":[677,668],"4x4-e2-b":[1062,634],"monobloco-aneis-alturas":[608,226],"monobloco-e1-a":[691,673],"monobloco-e1-b":[602,615],"monobloco-e11-a":[663,673],"monobloco-e11-b":[466,615],"monobloco-e11-c":[639,615],"monobloco-e2-a":[660,672],"monobloco-e2-b":[945,664]};
 
 const IMG = {
   explodida: 'assets/img/stylus-explodida.svg',
@@ -75,7 +78,7 @@ const etapas = (id, arquivo) => {
         { src: im('e11-b'), alt: 'Vista lateral: anéis niveladores apoiados sobre a caixa' },
         { src: im('e11-c'), alt: 'Conjunto fixado sobre os anéis niveladores' }
       ],
-      extra: { src: im('aneis-alturas'), alt: 'Alturas dos anéis niveladores: 2, 3, 4, 6 e 8', legenda: 'Alturas dos anéis: 2 · 3 · 4 · 6 · 8' },
+      extra: { src: im('aneis-alturas'), alt: 'Alturas dos anéis niveladores: 2 mm, 3 mm, 4 mm, 6 mm e 8 mm', legenda: 'Alturas dos anéis: 2 mm · 3 mm · 4 mm · 6 mm · 8 mm' },
       fonte: arquivo
     },
     {
@@ -102,6 +105,7 @@ const MODOS = [
     titulo: 'Instalação 4x2',
     resumo: 'Interruptor + tomada em caixa 4x2.',
     icone: 'cx42',
+    capa: 'assets/img/etapas/4x2-e1-b.webp',
     steps: [SEGURANCA, ...etapas('4x2', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x2 interr + tom')]
   },
   {
@@ -110,6 +114,7 @@ const MODOS = [
     titulo: 'Instalação 4x4',
     resumo: 'Saída de fio em caixa 4x4.',
     icone: 'cx44',
+    capa: 'assets/img/etapas/4x4-e1-b.webp',
     steps: [SEGURANCA, ...etapas('4x4', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x4 saída de fio')]
   },
   {
@@ -118,6 +123,7 @@ const MODOS = [
     titulo: 'Conjunto monobloco',
     resumo: 'Conjunto monobloco em caixa 4x2.',
     icone: 'mono',
+    capa: 'assets/img/etapas/monobloco-e1-b.webp',
     steps: [SEGURANCA, ...etapas('monobloco', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x2 monobloco')]
   }
 ];

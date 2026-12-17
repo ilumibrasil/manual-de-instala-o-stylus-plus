@@ -2,13 +2,14 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Manual de instalação STYLUS+</title>
-<meta name="claude:search" content="Manual digital e interativo de instalação da linha STYLUS+ da ILUMI, feito para eletricistas consultarem no celular. Traz três modalidades (caixa 4x2, caixa 4x4 e conjunto monobloco na 4x4) em etapas com ilustração técnica, barra de progresso e botões grandes de anterior e próxima. Inclui o visualizador 3D oficial e uma seção sobre o anel nivelador, no visual branco e verde do site ILUMI.">
-<meta name="theme-color" content="#073112">
+<meta name="claude:search" content="Manual digital e interativo de instalação da linha STYLUS+ da ILUMI, feito para eletricistas consultarem no celular. Traz três modalidades (4x2 interruptor e tomada, 4x4 saída de fio e monobloco) com os desenhos técnicos originais em etapas que passam rolando a tela, barra de progresso e indicação da etapa atual. Inclui o visualizador 3D oficial e uma seção sobre o anel nivelador, no visual verde e branco do site ILUMI.">
+<meta name="theme-color" content="#04240E">
+<meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -28,126 +29,155 @@
   <!-- INÍCIO ---------------------------------------------------------- -->
   <section id="v-inicio" class="view" data-view="inicio">
     <div class="hero">
-      <div class="hero-txt">
-        <p class="kicker">Linha STYLUS+</p>
-        <h1>Manual de instalação</h1>
-        <p class="sub">Guia prático de instalação e montagem.</p>
-        <p class="concept">Instalação simples. Orientação visual. Resultado preciso.</p>
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <p class="eyebrow">Linha STYLUS+</p>
+          <h1>Manual de instalação.</h1>
+          <p class="sub">Guia prático de instalação e montagem.</p>
+          <div class="cta">
+            <a class="pill" href="#escolha" data-scroll>Começar instalação</a>
+            <a class="pill ghost" href="#tresd">Explorar em 3D</a>
+          </div>
+        </div>
+        <div class="viewer hero-3d" data-viewer data-auto></div>
       </div>
-      <figure class="hero-img">
-        <img src="assets/img/stylus-explodida.svg" alt="Ilustração da STYLUS+: placa, módulo com tomada e anéis niveladores" width="380" height="398">
-      </figure>
     </div>
 
-    <h2 class="sec-t">Escolha a instalação</h2>
-    <div class="modes" id="modes"></div>
+    <div class="wrap">
+      <div class="sec-head" id="escolha">
+        <p class="eyebrow dk">Passo a passo</p>
+        <h2>Escolha a instalação.</h2>
+      </div>
+      <div class="modes" id="modes"></div>
 
-    <div class="quick">
-      <a class="quick-c" href="#tresd">
-        <span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg></span>
-        <span><b>Explore a STYLUS+ em 3D</b><small>Gire e aproxime as peças</small></span>
-      </a>
-      <a class="quick-c" href="#anel">
-        <span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="7" ry="3.2"/><path d="M5 8v6c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2V8"/><ellipse cx="12" cy="8" rx="2.6" ry="1.1"/></svg></span>
-        <span><b>Anel nivelador</b><small>Quando usar e como montar</small></span>
-      </a>
+      <div class="quick">
+        <a class="quick-c" href="#tresd">
+          <span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10"/></svg></span>
+          <span><b>Explore a STYLUS+ em 3D</b><small>Gire e aproxime as peças</small></span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+        <a class="quick-c" href="#anel">
+          <span class="qi" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="7" ry="3.2"/><path d="M5 8v6c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2V8"/><ellipse cx="12" cy="8" rx="2.6" ry="1.1"/></svg></span>
+          <span><b>Anel nivelador</b><small>2&nbsp;mm a 8&nbsp;mm · quando usar</small></span>
+          <svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+        </a>
+      </div>
     </div>
 
-    <div class="gal-wrap" id="galWrap">
-      <h2 class="sec-t">Linha STYLUS+</h2>
+    <section class="showcase" id="galWrap" aria-label="Linha STYLUS+">
+      <div class="wrap">
+        <div class="show-head">
+          <div>
+            <p class="eyebrow">Linha STYLUS+</p>
+            <h2>Design que encaixa em qualquer projeto.</h2>
+          </div>
+          <div class="arrows">
+            <button class="round" type="button" id="galPrev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="round" type="button" id="galNext" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
       <div class="gal" id="gal"></div>
-    </div>
+    </section>
 
-    <aside class="safety">
-      <b>Importante</b> Desligue a energia elétrica antes da instalação. Instalação por profissional qualificado, conforme NBR 5410.
-    </aside>
+    <div class="wrap">
+      <aside class="safety">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+        <p><b>Importante.</b> Desligue a energia elétrica antes da instalação. Instalação por profissional qualificado, conforme NBR 5410.</p>
+      </aside>
+    </div>
   </section>
 
-  <!-- TUTORIAL -------------------------------------------------------- -->
+  <!-- TUTORIAL (rolagem vertical) -------------------------------------- -->
   <section id="v-tutorial" class="view" data-view="tutorial" hidden>
-    <div class="tut-head">
-      <button class="ic-btn" id="tBack" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-      <div class="tut-id">
-        <span class="tut-num" id="tNum"></span>
-        <span class="tut-title" id="tTitle"></span>
+    <div class="tut-bar" id="tutBar">
+      <div class="wrap tut-bar-in">
+        <button class="ic-btn" id="tBack" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="tut-id">
+          <span class="tut-mode" id="tMode"></span>
+          <span class="tut-now" id="tNow" aria-live="polite"></span>
+        </div>
+        <span class="count" id="count"></span>
       </div>
-      <button class="ic-btn" id="tRestart" aria-label="Reiniciar instalação"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg></button>
-    </div>
-    <div class="prog" role="progressbar" aria-label="Progresso da instalação" id="prog"><i id="progBar"></i></div>
-    <ol class="dots" id="dots" aria-label="Etapas"></ol>
-
-    <article class="step" id="step" aria-live="polite"></article>
-
-    <div class="switch">
-      <span>Outra modalidade:</span>
-      <div id="switchModes"></div>
+      <div class="prog" role="progressbar" aria-label="Progresso da instalação" id="prog"><i id="progBar"></i></div>
+      <div class="wrap"><ol class="dots" id="dots" aria-label="Etapas"></ol></div>
     </div>
 
-    <nav class="stepnav" aria-label="Navegação das etapas">
-      <button class="btn ghost" id="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Anterior</button>
-      <span class="count" id="count"></span>
-      <button class="btn primary" id="next">Próxima etapa<svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
-    </nav>
+    <div class="wrap">
+      <div class="steps" id="steps"></div>
+
+      <div class="done" id="done">
+        <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <h2>Instalação concluída.</h2>
+        <div class="cta center">
+          <button class="pill" type="button" id="tTop">Rever desde o início</button>
+          <a class="pill ghost dk" href="#inicio">Voltar ao início</a>
+        </div>
+        <div class="switch" id="switchModes"></div>
+      </div>
+    </div>
   </section>
 
   <!-- 3D -------------------------------------------------------------- -->
   <section id="v-tresd" class="view" data-view="tresd" hidden>
-    <div class="page-head">
-      <a class="ic-btn" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-      <h1>Explore a STYLUS+ em 3D</h1>
+    <div class="wrap">
+      <div class="page-head">
+        <a class="ic-btn" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <h1>Explore a STYLUS+ em 3D.</h1>
+      </div>
+      <p class="lead">Arraste para girar. Use dois dedos ou a roda do mouse para aproximar. Troque de peça pelas setas do visualizador.</p>
+      <div class="viewer big" data-viewer></div>
+      <ul class="chips" id="vistas"></ul>
     </div>
-    <p class="lead">Arraste para girar. Use dois dedos (ou a roda do mouse) para aproximar. Troque de peça pelas setas na barra inferior do visualizador.</p>
-    <div class="viewer" data-viewer></div>
-    <h2 class="sec-t sm">Vistas disponíveis no visualizador</h2>
-    <ul class="chips" id="vistas"></ul>
   </section>
 
   <!-- ANEL NIVELADOR ---------------------------------------------------- -->
   <section id="v-anel" class="view" data-view="anel" hidden>
-    <div class="page-head">
-      <a class="ic-btn" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
-      <h1>Anel nivelador</h1>
-    </div>
-    <p class="lead">A STYLUS+ acompanha anel nivelador.</p>
+    <div class="wrap">
+      <div class="page-head">
+        <a class="ic-btn" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+        <h1>Anel nivelador.</h1>
+      </div>
+      <p class="lead">A STYLUS+ acompanha anéis niveladores de 2&nbsp;mm, 3&nbsp;mm, 4&nbsp;mm, 6&nbsp;mm e 8&nbsp;mm.</p>
 
-    <div class="anel-grid">
-      <figure class="panel zoomable" data-zoom="assets/img/anel-nivelador.svg" data-alt="Anéis niveladores da STYLUS+">
-        <img src="assets/img/anel-nivelador.svg" alt="Anéis niveladores da STYLUS+" width="305" height="174">
-        <figcaption>Anel nivelador <small>Ilustração da embalagem</small></figcaption>
-      </figure>
-      <figure class="panel zoomable" data-zoom="assets/img/etapas/4x2-aneis-alturas.webp" data-alt="Alturas dos anéis niveladores: 2, 3, 4, 6 e 8">
-        <img src="assets/img/etapas/4x2-aneis-alturas.webp" alt="Alturas dos anéis niveladores: 2, 3, 4, 6 e 8" loading="lazy">
-        <figcaption>Alturas dos anéis <small>Manual de instalação</small></figcaption>
-      </figure>
-    </div>
+      <div class="anel-grid">
+        <figure class="panel" data-zoom="assets/img/anel-nivelador.svg" data-alt="Anéis niveladores da STYLUS+">
+          <img src="assets/img/anel-nivelador.svg" alt="Anéis niveladores da STYLUS+" width="305" height="174">
+          <figcaption>Anéis niveladores</figcaption>
+        </figure>
+        <figure class="panel" data-zoom="assets/img/etapas/4x2-aneis-alturas.webp" data-alt="Alturas dos anéis niveladores: 2&nbsp;mm, 3&nbsp;mm, 4&nbsp;mm, 6&nbsp;mm e 8&nbsp;mm">
+          <img src="assets/img/etapas/4x2-aneis-alturas.webp" alt="Alturas dos anéis niveladores: 2&nbsp;mm, 3&nbsp;mm, 4&nbsp;mm, 6&nbsp;mm e 8&nbsp;mm" loading="lazy">
+          <figcaption>2&nbsp;mm · 3&nbsp;mm · 4&nbsp;mm · 6&nbsp;mm · 8&nbsp;mm</figcaption>
+        </figure>
+      </div>
 
-    <div class="how">
-      <p><b>Quando usar:</b> quando a caixa de derivação estiver instalada em uma profundidade maior que a adequada.</p>
-      <ol class="s-list">
-        <li>Selecione o anel nivelador de acordo com a profundidade da caixa.</li>
-        <li>Separe o anel selecionado do conjunto.</li>
-        <li>Apoie-o sobre a caixa de derivação.</li>
-        <li>Posicione a base sobre o anel.</li>
-        <li>Fixe o conjunto com os parafusos.</li>
-      </ol>
-    </div>
+      <div class="how">
+        <p><b>Quando usar:</b> quando a caixa de derivação estiver instalada em uma profundidade maior que a adequada.</p>
+        <ol class="s-list">
+          <li>Selecione o anel nivelador de acordo com a profundidade da caixa.</li>
+          <li>Separe o anel selecionado do conjunto.</li>
+          <li>Apoie-o sobre a caixa de derivação.</li>
+          <li>Posicione a base sobre o anel.</li>
+          <li>Fixe o conjunto com os parafusos.</li>
+        </ol>
+      </div>
 
-    <h2 class="sec-t sm">Posição do anel (em verde)</h2>
-    <div class="anel-steps">
-      <figure data-zoom="assets/img/etapas/4x2-e11-a.webp" data-alt="Anéis niveladores entre a caixa e a base"><img src="assets/img/etapas/4x2-e11-a.webp" alt="Anéis niveladores entre a caixa e a base" loading="lazy"></figure>
-      <figure data-zoom="assets/img/etapas/4x2-e11-b.webp" data-alt="Vista lateral dos anéis sobre a caixa"><img src="assets/img/etapas/4x2-e11-b.webp" alt="Vista lateral dos anéis sobre a caixa" loading="lazy"></figure>
-      <figure data-zoom="assets/img/etapas/4x2-e11-c.webp" data-alt="Conjunto fixado sobre os anéis"><img src="assets/img/etapas/4x2-e11-c.webp" alt="Conjunto fixado sobre os anéis" loading="lazy"></figure>
-    </div>
-    <p class="src">Fonte: arquivos CorelDRAW de instalação STYLUS+ (etapa 1.1)</p>
-    <div class="mode-links">
-      <a href="#4x2-3">Ver etapa 1.1 na 4x2</a>
-      <a href="#4x4-3">Ver etapa 1.1 na 4x4</a>
-      <a href="#monobloco-3">Ver etapa 1.1 no monobloco</a>
-    </div>
+      <h2 class="sec-t">Posição do anel <span class="green">(em verde)</span></h2>
+      <div class="anel-steps">
+        <figure data-zoom="assets/img/etapas/4x2-e11-a.webp" data-alt="Anéis niveladores entre a caixa e a base"><img src="assets/img/etapas/4x2-e11-a.webp" alt="Anéis niveladores entre a caixa e a base" loading="lazy"></figure>
+        <figure data-zoom="assets/img/etapas/4x2-e11-b.webp" data-alt="Vista lateral dos anéis sobre a caixa"><img src="assets/img/etapas/4x2-e11-b.webp" alt="Vista lateral dos anéis sobre a caixa" loading="lazy"></figure>
+        <figure data-zoom="assets/img/etapas/4x2-e11-c.webp" data-alt="Conjunto fixado sobre os anéis"><img src="assets/img/etapas/4x2-e11-c.webp" alt="Conjunto fixado sobre os anéis" loading="lazy"></figure>
+      </div>
+      <div class="mode-links">
+        <a href="#4x2-3">Etapa 1.1 na 4x2</a>
+        <a href="#4x4-3">Etapa 1.1 na 4x4</a>
+        <a href="#monobloco-3">Etapa 1.1 no monobloco</a>
+      </div>
 
-    <h2 class="sec-t sm">Veja em 3D</h2>
-    <p class="lead small">No visualizador, avance com a seta até <b>Anel Nivelador</b> ou <b>Kit 4 Anel Nivelador</b>.</p>
-    <div class="viewer" data-viewer></div>
+      <h2 class="sec-t">Veja em 3D</h2>
+      <p class="lead small">No visualizador, avance com a seta até <b>Anel Nivelador</b> ou <b>Kit 4 Anel Nivelador</b>.</p>
+      <div class="viewer big" data-viewer></div>
+    </div>
   </section>
 </main>
 
@@ -160,9 +190,9 @@
 <!-- Ampliação de imagens -->
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Imagem ampliada">
   <div class="lb-bar">
-    <button class="ic-btn" id="lbOut" aria-label="Diminuir"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
-    <button class="ic-btn" id="lbIn" aria-label="Aumentar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
-    <button class="ic-btn" id="lbClose" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="ic-btn" id="lbOut" type="button" aria-label="Diminuir"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button class="ic-btn" id="lbIn" type="button" aria-label="Aumentar"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+    <button class="ic-btn" id="lbClose" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
 </div>
