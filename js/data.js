@@ -22,12 +22,16 @@
    }
    ========================================================================= */
 
+/* Endereço dos arquivos. Vazio no GitHub Pages; a página ponte do site da ILUMI
+   define window.MANUAL_BASE com o endereço do GitHub Pages. */
+const BASE = window.MANUAL_BASE || '';
+
 /* Largura × altura das imagens das etapas (evita a página “pular” enquanto carregam) */
 const DIM = {"4x2-aneis-alturas":[608,225],"4x2-e1-a":[686,664],"4x2-e1-b":[639,615],"4x2-e11-a":[701,664],"4x2-e11-b":[465,615],"4x2-e11-c":[639,615],"4x2-e2-a":[674,677],"4x2-e2-b":[958,662],"4x4-aneis-alturas":[608,225],"4x4-e1-a":[678,683],"4x4-e1-b":[639,615],"4x4-e11-a":[813,683],"4x4-e11-b":[466,615],"4x4-e11-c":[639,615],"4x4-e2-a":[677,668],"4x4-e2-b":[1062,634],"monobloco-aneis-alturas":[608,226],"monobloco-e1-a":[691,673],"monobloco-e1-b":[602,615],"monobloco-e11-a":[663,673],"monobloco-e11-b":[466,615],"monobloco-e11-c":[639,615],"monobloco-e2-a":[660,672],"monobloco-e2-b":[945,664]};
 
 const IMG = {
-  explodida: 'assets/img/stylus-explodida.svg',
-  anel: 'assets/img/anel-nivelador.svg'
+  explodida: BASE + 'assets/img/stylus-explodida.svg',
+  anel: BASE + 'assets/img/anel-nivelador.svg'
 };
 
 /* Textos documentados na embalagem STYLUS+ (CDR "ilumi_embalagem stylus ... AGO2026") */
@@ -49,7 +53,7 @@ const SEGURANCA = {
    Imagens: página exportada do CorelDRAW a 300 dpi e recortada por quadro.
    Os textos são os do arquivo; o da etapa 1.1 foi dividido em itens, sem mudar a ordem. */
 const etapas = (id, arquivo) => {
-  const im = (n) => `assets/img/etapas/${id}-${n}.webp`;
+  const im = (n) => `${BASE}assets/img/etapas/${id}-${n}.webp`;
   return [
     {
       rotulo: '1',
@@ -105,7 +109,7 @@ const MODOS = [
     titulo: 'Instalação 4x2',
     resumo: 'Interruptor + tomada em caixa 4x2.',
     icone: 'cx42',
-    capa: 'assets/img/etapas/4x2-e1-b.webp',
+    capa: BASE + 'assets/img/etapas/4x2-e1-b.webp',
     steps: [SEGURANCA, ...etapas('4x2', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x2 interr + tom')]
   },
   {
@@ -114,7 +118,7 @@ const MODOS = [
     titulo: 'Instalação 4x4',
     resumo: 'Saída de fio em caixa 4x4.',
     icone: 'cx44',
-    capa: 'assets/img/etapas/4x4-e1-b.webp',
+    capa: BASE + 'assets/img/etapas/4x4-e1-b.webp',
     steps: [SEGURANCA, ...etapas('4x4', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x4 saída de fio')]
   },
   {
@@ -123,7 +127,7 @@ const MODOS = [
     titulo: 'Conjunto monobloco',
     resumo: 'Conjunto monobloco em caixa 4x2.',
     icone: 'mono',
-    capa: 'assets/img/etapas/monobloco-e1-b.webp',
+    capa: BASE + 'assets/img/etapas/monobloco-e1-b.webp',
     steps: [SEGURANCA, ...etapas('monobloco', 'Arquivo CorelDRAW: ilumi_manual stylus+ 4x2 monobloco')]
   }
 ];

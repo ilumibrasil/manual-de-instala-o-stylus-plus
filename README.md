@@ -57,3 +57,13 @@ o botão "Abrir em nova aba".
 As fotos da linha vêm da pasta STYLUS+ do Google Drive (links públicos).
 Para não depender do Drive, salve versões leves (.webp, ~600 px) em
 `assets/fotos/` e ajuste `FOTOS` em `js/data.js`.
+
+## Publicar no domínio da ILUMI (página ponte)
+
+O visitante pode abrir o manual pelo endereço da ILUMI, não pelo `github.io`. No servidor do site da ILUMI, crie a pasta do manual (por exemplo `manual-stylus-plus`) e coloque nela **só** o arquivo `servidor-ilumi/index.html` deste repositório. Essa "página ponte":
+
+1. busca o `index.html` deste repositório (`raw.githubusercontent.com`, com o GitHub Pages como reserva);
+2. troca a si mesma por ele, mantendo o endereço da ILUMI na barra do navegador;
+3. carrega CSS, JS e imagens do GitHub Pages (`window.MANUAL_BASE`).
+
+A ponte **não precisa ser trocada de novo**: qualquer commit aqui aparece no site da ILUMI em poucos minutos. Os links de etapa continuam funcionando no novo endereço, por exemplo `.../manual-stylus-plus/#4x2-3`.
